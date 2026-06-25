@@ -134,7 +134,70 @@
 .gender-option span {
     font-size: 14px;
 }
+.error {
+    display: block;
+    margin-top: 6px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #f87171;
+    font-size: 13px;
+    font-weight: 500;
+    animation: fadeIn 0.2s ease-in-out;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
     </style>
+    <?php 
+
+$nameErr = $emailErr = $genderErr = $websiteErr = $commentErr = "";
+
+$name = $email = $gender = $website = $comment = "";
+
+if($_SERVER["REQUEST_METHOD"] == "GET") {
+
+    if(empty($_POST["name"])) {
+        $nameErr = "Name is required";
+    } else {
+        $name = $_POST["name"];
+    }
+
+    if(empty($_POST["email"])) {
+        $emailErr = "Email is required";
+    } else if(str_contains($_POST["email"],"@gmail.com")){
+
+        $email = $_POST["email"];
+    }else{
+        $emailErr = "Invalid email";
+    }
+
+    if(empty($_POST["gender"])) {
+        $genderErr = "Gender is required";
+    } else {
+        $gender = $_POST["gender"];
+    }
+
+    if(empty($_POST["website"])) {
+        $websiteErr = "Website is required";
+    } else {
+        $website = $_POST["website"];
+    }
+
+    if(empty($_POST["comment"])) {
+        $commentErr = "Comment is required";
+    } else {
+        $comment = $_POST["comment"];
+    }
+}
+
+?>
 </head>
 
 <body>
@@ -143,13 +206,15 @@
 
     <h1> Please fill your details</h1>
 
-    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]) ?>" method="post">
+    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]) ?>" method="get">
 
         <label>Name</label>
         <input type="text" name="name" placeholder="Enter your name">
+        <span class="error"><?php echo $nameErr;?></span>
 
         <label>Email</label>
         <input type="email" name="email" placeholder="Enter your email">
+        <span class="error"><?php echo $emailErr;?></span>
 
         <label>Gender</label>
 
@@ -164,14 +229,15 @@
         <input type="radio" name="gender" value="Female">
         <span>Female</span>
     </label>
-
 </div>
-
+   <span class="error"><?php echo $genderErr;?></span>
         <label>Website</label>
         <input type="text" name="website" placeholder="Your website">
+        <span class="error"><?php echo $websiteErr;?></span>
 
         <label>Comment</label>
         <textarea name="comment" placeholder="Write your message..."></textarea>
+        <span class="error"><?php echo $commentErr;?></span>
 
         <div class="btn-group">
             <input type="submit" value="Submit">
@@ -185,18 +251,5 @@
     </div>
 
 </div>
-
-<?php 
- $name=$email=$gender=$website=$comment="";
-
- if($_SERVER["REQUEST_METHOD"]=='post'){
-    $name = $_POST["name"];
-    $email = $_POST["email"];
-    $gender = $_POST["gender"];
-    $website = $_POST["website"];
-    $comment = $_POST["comment"];
- }
-
-?>
 </body>
 </html>
